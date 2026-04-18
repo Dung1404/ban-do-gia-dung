@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #2c3e50, #3498db);
+            margin: 0;
+        }
+
+        .login-container {
+            width: 350px;
+            margin: 100px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h2 { margin-bottom: 20px; }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #219150;
+        }
+
+        .back {
+            margin-top: 15px;
+            display: block;
+            text-decoration: none;
+            color: #3498db;
+        }
+
+        .error {
+            color: red;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Đăng nhập</h2>
+
+    <input type="text" id="username" placeholder="Tên đăng nhập">
+    <input type="password" id="password" placeholder="Mật khẩu">
+
+    <p class="error" id="error">Sai tài khoản hoặc mật khẩu!</p>
+
+    <button onclick="login()">Đăng nhập</button>
+    <a href="Đăng kí.html">Chưa có tài khoản? Đăng ký</a>
+</div>
+
+<script>
+
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    let savedUser = localStorage.getItem("username");
+    let savedPass = localStorage.getItem("password");
+
+    if(user === savedUser && pass === savedPass) {
+        alert("Đăng nhập thành công!");
+        window.location.href = "Trang chủ.html";
+    } else {
+        document.getElementById("error").style.display = "block";
+    }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #8e44ad, #3498db);
+        }
+
+        .box {
+            width: 350px;
+            margin: 100px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #e67e22;
+            color: white;
+            border: none;
+        }
+
+        a { display:block; margin-top:10px; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Đăng ký</h2>
+
+    <input type="text" id="fullname" placeholder="Họ và tên">
+    <input type="text" id="email" placeholder="Email (@gmail.com)">
+    <input type="text" id="user" placeholder="Tên đăng nhập">
+    <input type="password" id="pass" placeholder="Mật khẩu">
+
+    <button onclick="register()">Đăng ký</button>
+
+    <a href="index.html">Đã có tài khoản? Đăng nhập</a>
+</div>
+
+<script>
+function register() {
+    let fullname = document.getElementById("fullname").value;
+    let email = document.getElementById("email").value;
+    let user = document.getElementById("user").value;
+    let pass = document.getElementById("pass").value;
+
+    if(fullname === "" || email === "" || user === "" || pass === "") {
+        alert("Vui lòng nhập đầy đủ!");
+        return;
+    }
+
+    let gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+    if(!gmailRegex.test(email)) {
+        alert("Email phải đúng định dạng @gmail.com!");
+        return;
+    }
+
+    localStorage.setItem("fullname", fullname);
+    localStorage.setItem("email", email);
+    localStorage.setItem("username", user);
+    localStorage.setItem("password", pass);
+
+    alert("Đăng ký thành công!");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

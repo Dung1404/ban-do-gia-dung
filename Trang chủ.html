@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Đồ Gia Dụng</title>
+    <style>
+        body { font-family: Arial; margin: 0; background: #f5f5f5; }
+        header { background: #2c3e50; color: white; padding: 15px; text-align: center; }
+        nav { background: #34495e; padding: 10px; text-align: center; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+        .search-box { text-align: center; margin: 15px; }
+        .search-box input { padding: 8px; width: 250px; }
+        .container { padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .product { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+        .product img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
+        .price { color: red; font-weight: bold; }
+        button { background: #27ae60; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; }
+        .login { display: none; text-align: center; margin: 20px; }
+        .login input { display: block; margin: 10px auto; padding: 8px; width: 200px; }
+        footer { background: #2c3e50; color: white; text-align: center; padding: 10px; margin-top: 20px; }
+    </style>
+<body>
+
+<header>
+    <h1>Shop Đồ Gia Dụng</h1>
+</header>
+
+<nav>
+    <a href="#" onclick="showHome()">Trang chủ</a>
+    <a href="Lịch sử mua.html">Lịch sử mua</a>
+    <a href="Giỏ hàng.html">Giỏ hàng</a>
+    <a href="index.html">Đăng nhập</a>
+</nav>
+
+<div class="search-box">
+    <input type="text" id="search" placeholder="Tìm sản phẩm..." onkeyup="searchProduct()">
+</div>
+
+
+<div class="container" id="productList">
+
+    <div class="product"><img src="Nồi cơm điện.jpg"><h3>Nồi cơm điện</h3><p class="price">700.000 VNĐ</p><button onclick="goBuy('Nồi cơm điện', 700000)">Mua hàng</button><button onclick="addToCart('Nồi cơm điện', 700000)">Thêm vào giỏ</button></div>
+    <div class="product"><img src="Quạt điện.jpg"><h3>Quạt điện</h3><p class="price">370.000 VNĐ</p><button onclick="goBuy('Quạt điện', 370000)">Mua hàng</button><button onclick="addToCart('Quạt điện', 370000)">Thêm vào giỏ</button></div>
+    <div class="product"><img src="Máy xay sinh tố.jpg"><h3>Máy xay sinh tố</h3><p class="price">450.000 VNĐ</p><button onclick="goBuy('Máy xay sinh tố', 450000)">Mua hàng</button><button onclick="addToCart('Máy xay sinh tố', 450000)">Thêm vào giỏ</button></div>
+    <div class="product"><img src="Ti vi Sony.jpg"><h3>Ti vi Sony</h3><p class="price">12.000.000 VNĐ</p><button onclick="goBuy('Ti vi Sony', 12000000)">Mua hàng</button><button onclick="addToCart('Ti vi Sony', 12000000)">Thêm vào giỏ</button></div>
+    <div class="product"><img src="Điều hoà.jpg"><h3>Điều hoà</h3><p class="price">15.000.000 VNĐ</p><button onclick="goBuy('Điều hoà', 15000000)">Mua hàng</button><button onclick="addToCart('Điều hoà', 1500000)">Thêm vào giỏ</button></div>
+    <div class="product"><img src="Lò vi sóng.jpg"><h3>Lò vi sóng</h3><p class="price">1.200.000 VNĐ</p><button onclick="goBuy('Lò vi sóng', 1200000)">Mua hàng</button><button onclick="addToCart('Lò vi sóng', 1200000)">Thêm vào giỏ</button></div>
+    <div class="product"><img src="Ấm siêu tốc.jpg"><h3>Ấm siêu tốc</h3><p class="price">250.000 VNĐ</p><button onclick="goBuy('Ấm siêu tốc', 250000)">Mua hàng</button><button onclick="addToCart('Ấm siêu tốc', 250000)">Thêm vào giỏ</button></div>
+    <div class="product"><img src="Tủ lạnh.jpg"><h3>Tủ lạnh</h3><p class="price">6.500.000 VNĐ</p><button onclick="goBuy('Tủ lạnh', 6500000)">Mua hàng</button><button onclick="addToCart('Tủ lạnh', 650000)">Thêm vào giỏ</button></div>
+    <div class="product"><img src="Máy hút bụi.jpg"><h3>Máy hút bụi</h3><p class="price">1.500.000 VNĐ</p><button onclick="goBuy('Máy hút bụi', 1500000)">Mua hàng</button><button onclick="addToCart('Máy hút bụi', 1500000)">Thêm vào giỏ</button></div>
+    <div class="product"><img src="Máy giặt.jpg"><h3>Máy giặt</h3><p class="price">1.500.000 VNĐ</p><button onclick="goBuy('Máy giặt', 1300000)">Mua hàng</button><button onclick="addToCart('Máy giặt', 1300000)">Thêm vào giỏ</button></div>
+</div>
+<div id="cart" style="display:none; padding:20px;">
+    <h2>Giỏ hàng</h2>
+    <div id="cartItems"></div>
+    <h3 id="total"></h3>
+    <button onclick="checkout()">Thanh toán</button>
+</div>
+<div id="cart" style="display:none; padding:20px;">
+    <h2>Giỏ hàng</h2>
+    <div id="cartItems"></div>
+    <h3 id="total"></h3>
+    <button onclick="checkout()">Thanh toán</button>
+</div>
+<footer>
+    <p>&copy; 2026 Shop Đồ Gia Dụng</p>
+</footer>
+
+<script>
+function searchProduct() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let products = document.getElementsByClassName("product");
+    for (let i = 0; i < products.length; i++) {
+        let name = products[i].innerText.toLowerCase();
+        products[i].style.display = name.includes(input) ? "block" : "none";
+    }
+}
+
+function showLogin() {
+    document.getElementById("loginForm").style.display = "block";
+    document.getElementById("productList").style.display = "none";
+}
+
+function showHome() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("productList").style.display = "grid";
+}
+
+function goBuy(name, price) {
+    window.location.href = "mua hàng.html?name=" + name + "&price=" + price;
+}
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name, price) {
+    cart.push({ name, price });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert("Đã thêm vào giỏ hàng!");
+}
+</script>
+
+</body>
+</html>
+

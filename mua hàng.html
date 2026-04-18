@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Mua hàng</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+        }
+
+        .box {
+            width: 400px;
+            margin: 80px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .buy-btn {
+            background: green;
+            color: white;
+        }
+
+        .back-btn {
+            background: gray;
+            color: white;
+        }
+
+        .total {
+            font-weight: bold;
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Mua hàng</h2>
+
+    <p id="product"></p>
+
+    <input type="number" id="quantity" value="1" min="1" onchange="updateTotal()">
+
+    <input type="text" id="name" placeholder="Tên khách hàng">
+    <input type="text" id="address" placeholder="Địa chỉ">
+    <input type="text" id="phone" placeholder="Số điện thoại">
+
+    <div class="total" id="totalPrice"></div>
+
+    <button class="buy-btn" onclick="buy()">Xác nhận mua</button>
+    <button class="back-btn" onclick="goBack()">Quay lại</button>
+</div>
+
+<script>
+let params = new URLSearchParams(window.location.search);
+let productName = params.get("name");
+let productPrice = parseInt(params.get("price"));
+
+document.getElementById("product").innerHTML =
+    "Sản phẩm: " + productName + " - " + productPrice + " VNĐ";
+
+function updateTotal() {
+    let quantity = document.getElementById("quantity").value;
+    let total = productPrice * quantity;
+
+    document.getElementById("totalPrice").innerHTML =
+        "Tổng tiền: " + total + " VNĐ";
+}
+
+updateTotal();
+
+function buy() {
+    let name = document.getElementById("name").value;
+    let address = document.getElementById("address").value;
+    let phone = document.getElementById("phone").value;
+    let quantity = document.getElementById("quantity").value;
+
+    if(name === "" || address === "" || phone === "") {
+        alert("Vui lòng nhập đầy đủ thông tin!");
+        return;
+    }
+
+    let total = productPrice * quantity;
+
+    let history = JSON.parse(localStorage.getItem("history")) || [];
+
+    let order = {
+    items: [
+        {
+            name: productName,
+            price: productPrice,
+            quantity: quantity
+        }
+    ],
+    total: total,
+    date: new Date().toLocaleString()
+};
+
+    history.push(order);
+    localStorage.setItem("history", JSON.stringify(history));
+
+    alert(
+        "Đặt hàng thành công!\n\n" +
+        "Sản phẩm: " + productName +
+        "\nSố lượng: " + quantity +
+        "\nTổng tiền: " + total + " VNĐ" +
+        "\nNgười nhận: " + name
+    );
+
+    window.location.href = "Trang chủ.html";
+}
+</script>
+
+</body>
+</html>
